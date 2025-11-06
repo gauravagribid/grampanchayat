@@ -5,58 +5,58 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
 import { Mail, Phone } from "lucide-react";
-
-// Member Data grouped by ward
-const wards = [
-  {
-    title: "मुख्य पदाधिकारी (Main Officials)",
-    members: [
-      {
-        name: "Rajesh Kumar",
-        position: "Sarpanch",
-        phone: "+91 98765 43210",
-        email: "sarpanch@grampanchayat.gov.in",
-        photo: "/images/members/rajesh.jpg",
-      },
-      {
-        name: "Sunita Devi",
-        position: "Up-Sarpanch",
-        phone: "+91 98765 43211",
-        email: "upsarpanch@grampanchayat.gov.in",
-        photo: "/images/members/sunita.jpg",
-      },
-    ],
-  },
-  {
-    title: "वार्ड क्र. १ (Ward No. 1)",
-    members: [
-      {
-        name: "Ramesh Singh",
-        position: "Ward Member - Ward No. 1",
-        phone: "+91 98765 43212",
-        email: "ward1@grampanchayat.gov.in",
-        photo: "/images/members/ramesh.jpg",
-      },
-      // Add more members from Ward 1
-    ],
-  },
-  {
-    title: "वार्ड क्र. २ (Ward No. 2)",
-    members: [
-      {
-        name: "Meera Sharma",
-        position: "Ward Member - Ward No. 2",
-        phone: "+91 98765 43213",
-        email: "ward2@grampanchayat.gov.in",
-        photo: "/images/members/meera.jpg",
-      },
-      // Add more members from Ward 2
-    ],
-  },
-  // Add more wards as needed...
-];
+import { useTranslations } from "next-intl";
 
 export default function MembersPage() {
+  const t = useTranslations("members")
+
+  // Member Data grouped by ward
+  const wards = [
+    {
+      title: `${t("mainOfficials")}`,
+      members: [
+        {
+          name: "Rajesh Kumar",
+          position: t("sarpanch"),
+          phone: "+91 98765 43210",
+          email: "sarpanch@grampanchayat.gov.in",
+          photo: "/placeholder-user.jpg",
+        },
+        {
+          name: "Sunita Devi",
+          position: t("upSarpanch"),
+          phone: "+91 98765 43211",
+          email: "upsarpanch@grampanchayat.gov.in",
+          photo: "/placeholder-user.jpg",
+        },
+      ],
+    },
+    {
+      title: `${t("wardNo")} 1`,
+      members: [
+        {
+          name: "Ramesh Singh",
+          position: `${t("wardMember")} - ${t("wardNo")} 1`,
+          phone: "+91 98765 43212",
+          email: "ward1@grampanchayat.gov.in",
+          photo: "/placeholder-user.jpg",
+        },
+      ],
+    },
+    {
+      title: `${t("wardNo")} 2`,
+      members: [
+        {
+          name: "Meera Sharma",
+          position: `${t("wardMember")} - ${t("wardNo")} 2`,
+          phone: "+91 98765 43213",
+          email: "ward2@grampanchayat.gov.in",
+          photo: "/placeholder-user.jpg",
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-green-50 via-white to-gray-50">
       {/* Header */}
@@ -64,8 +64,8 @@ export default function MembersPage() {
 
       {/* Page Header */}
       <PageHeader
-        title="ग्रामपंचायत सदस्य"
-        description="आपल्या ग्रामपंचायतीतील निवडून आलेले मान्यवर सदस्य"
+        title={t("title")}
+        description={t("description")}
       />
 
       <main className="flex-1 container mx-auto px-4 py-12 space-y-16">
@@ -101,7 +101,7 @@ export default function MembersPage() {
                 >
                   <div className="relative">
                     <img
-                      src={member.photo}
+                      src={member.photo || "/placeholder-user.jpg"}
                       alt={member.name}
                       className="w-full h-56 object-cover"
                     />

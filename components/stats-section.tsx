@@ -1,9 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Users, Building2, Sprout, TrendingUp } from "lucide-react"
 
 export function StatsSection() {
+  const t = useTranslations()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -11,10 +13,10 @@ export function StatsSection() {
   }, [])
 
   const stats = [
-    { icon: Users, label: "एकूण लोकसंख्या", value: 8500, suffix: "+" },
-    { icon: Building2, label: "घरे", value: 1200, suffix: "+" },
-    { icon: Sprout, label: "विकास प्रकल्प", value: 45, suffix: "+" },
-    { icon: TrendingUp, label: "योजना लाभार्थी", value: 3200, suffix: "+" },
+    { icon: Users, label: t("stats.totalPopulation"), value: 8500, suffix: "+" },
+    { icon: Building2, label: t("stats.houses"), value: 1200, suffix: "+" },
+    { icon: Sprout, label: t("stats.developmentProjects"), value: 45, suffix: "+" },
+    { icon: TrendingUp, label: t("stats.schemeBeneficiaries"), value: 3200, suffix: "+" },
   ]
 
   return (
@@ -26,9 +28,9 @@ export function StatsSection() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">आमची उपलब्धी</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">{t("stats.title")}</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-green-400 to-blue-400 mx-auto mb-4"></div>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto">नांदगाव ग्रामपंचायतीच्या विकासाची आकडेवारी</p>
+          <p className="text-blue-100 text-lg max-w-2xl mx-auto">{t("stats.subtitle")}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

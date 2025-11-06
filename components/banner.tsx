@@ -1,35 +1,37 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useTranslations } from "next-intl"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-const banners = [
-  {
-    image: "/beautiful-indian-village-landscape-with-green-fiel.jpg",
-    title: "स्वागत आहे नांदगाव ग्रामपंचायतीत",
-    subtitle: "पारदर्शकता, विकास आणि सेवा - आमचे ध्येय",
-  },
-  {
-    image: "/village-development-banner.jpg",
-    title: "गावाचा विकास - आमची प्राथमिकता",
-    subtitle: "रस्ते, पाणीपुरवठा आणि विद्युतीकरण प्रकल्प प्रगतीपथावर",
-  },
-  {
-    image: "/digital-services-banner.jpg",
-    title: "डिजिटल सेवा आता तुमच्या हातात",
-    subtitle: "ऑनलाइन अर्ज करा आणि वेळ वाचवा",
-  },
-  {
-    image: "/community-welfare-banner.jpg",
-    title: "समाज कल्याण योजना",
-    subtitle: "प्रत्येक नागरिकासाठी सरकारी योजनांचा लाभ",
-  },
-]
-
 export function Banner() {
+  const t = useTranslations()
   const [currentBanner, setCurrentBanner] = useState(0)
   const [isVisible, setIsVisible] = useState(false)
+
+  const banners = [
+    {
+      image: "/beautiful-indian-village-landscape-with-green-fiel.jpg",
+      title: t("banner.banner1Title"),
+      subtitle: t("banner.banner1Subtitle"),
+    },
+    {
+      image: "/village-development-banner.jpg",
+      title: t("banner.banner2Title"),
+      subtitle: t("banner.banner2Subtitle"),
+    },
+    {
+      image: "/digital-services-banner.jpg",
+      title: t("banner.banner3Title"),
+      subtitle: t("banner.banner3Subtitle"),
+    },
+    {
+      image: "/community-welfare-banner.jpg",
+      title: t("banner.banner4Title"),
+      subtitle: t("banner.banner4Subtitle"),
+    },
+  ]
 
   useEffect(() => {
     setIsVisible(true)
@@ -38,7 +40,7 @@ export function Banner() {
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [])
+  }, [banners.length])
 
   const nextBanner = () => {
     setCurrentBanner((prev) => (prev + 1) % banners.length)

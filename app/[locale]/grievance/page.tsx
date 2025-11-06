@@ -32,8 +32,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useTranslations } from "next-intl";
 
 export default function GrievancePage() {
+  const t = useTranslations("grievance");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
@@ -46,22 +48,40 @@ export default function GrievancePage() {
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 2000));
     alert(
-      "✅ तुमची तक्रार यशस्वीरित्या सबमिट झाली आहे. तक्रार क्रमांक: GRV" +
-        Math.floor(Math.random() * 10000)
+      `✅ ${t("submitSuccess")}` + Math.floor(Math.random() * 10000)
     );
     setIsSubmitting(false);
   };
 
   const handleDownloadPDF = () => {
-    alert("📄 तक्रार फॉर्म PDF डाउनलोड होत आहे...");
+    alert(`📄 ${t("downloadAlert")}`);
   };
+
+  const categories = [
+    t("categories.waterSupply"),
+    t("categories.roadRepair"),
+    t("categories.electricity"),
+    t("categories.sanitation"),
+    t("categories.drainage"),
+    t("categories.streetLights"),
+    t("categories.wasteManagement"),
+    t("categories.certificates"),
+    t("categories.corruption"),
+    t("categories.others"),
+  ];
+
+  const priorities = [
+    t("priorities.high"),
+    t("priorities.medium"),
+    t("priorities.low"),
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-green-50 via-white to-gray-50">
       <Header />
       <PageHeader
-        title="तक्रार निवारण प्रणाली"
-        description="आपली तक्रार नोंदवा, सबमिट करा आणि त्याचा मागोवा घ्या"
+        title={t("title")}
+        description={t("description")}
       />
 
       <main className="flex-1 container mx-auto px-4 py-16">
@@ -81,20 +101,20 @@ export default function GrievancePage() {
                   </div>
                   <div>
                     <CardTitle className="text-lg text-green-800">
-                      ऑनलाइन तक्रार सबमिट करा
+                      {t("onlineSubmit")}
                     </CardTitle>
                     <CardDescription>
-                      तात्काळ प्रक्रिया आणि मागोवा मिळवा
+                      {t("onlineSubmitDesc")}
                     </CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• त्वरित तक्रार क्रमांक मिळवा</li>
-                  <li>• ऑनलाइन स्थिती तपासा</li>
-                  <li>• SMS / Email अपडेट मिळवा</li>
-                  <li>• २४/७ उपलब्ध</li>
+                  <li>• {t("benefit1")}</li>
+                  <li>• {t("benefit2")}</li>
+                  <li>• {t("benefit3")}</li>
+                  <li>• {t("benefit4")}</li>
                 </ul>
               </CardContent>
             </Card>
@@ -107,15 +127,15 @@ export default function GrievancePage() {
                   </div>
                   <div>
                     <CardTitle className="text-lg text-blue-800">
-                      PDF डाउनलोड करा
+                      {t("downloadPDF")}
                     </CardTitle>
-                    <CardDescription>ऑफलाइन सबमिशनसाठी</CardDescription>
+                    <CardDescription>{t("downloadPDFDesc")}</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-gray-600 mb-4">
-                  फॉर्म डाउनलोड करा, भरा आणि ग्रामपंचायत कार्यालयात सबमिट करा.
+                  {t("pdfDesc")}
                 </p>
                 <Button
                   onClick={handleDownloadPDF}
@@ -123,7 +143,7 @@ export default function GrievancePage() {
                   className="w-full border-blue-300 text-blue-700 hover:bg-blue-50"
                 >
                   <FileText className="h-4 w-4 mr-2" />
-                  तक्रार फॉर्म डाउनलोड करा
+                  {t("downloadButton")}
                 </Button>
               </CardContent>
             </Card>
@@ -133,8 +153,7 @@ export default function GrievancePage() {
           <Alert className="bg-blue-50 border border-blue-200 shadow-sm">
             <AlertCircle className="h-5 w-5 text-blue-600" />
             <AlertDescription className="text-blue-900">
-              <strong>महत्वाची सूचना:</strong> सर्व माहिती अचूक भरा. तुमची
-              तक्रार ७ कामकाजाच्या दिवसांत सोडवली जाईल.
+              <strong>{t("importantNotice")}:</strong> {t("noticeText")}
             </AlertDescription>
           </Alert>
 
@@ -142,112 +161,103 @@ export default function GrievancePage() {
           <Card className="shadow-md border border-green-100 bg-white/80 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-2xl text-green-700 font-semibold">
-                तक्रार फॉर्म
+                {t("grievanceForm")}
               </CardTitle>
-              <CardDescription>कृपया खालील माहिती भरा</CardDescription>
+              <CardDescription>{t("pleaseFill")}</CardDescription>
             </CardHeader>
 
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-10">
                 {/* Step 1: Personal Info */}
-                <FormSection number="1" title="वैयक्तिक माहिती">
+                <FormSection number="1" title={t("personalInfo")}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <FormField
                       id="fullName"
-                      label="पूर्ण नाव"
+                      label={t("fullName")}
                       required
-                      placeholder="आपले पूर्ण नाव"
+                      placeholder={t("fullNamePlaceholder")}
                     />
                     <FormField
                       id="mobile"
-                      label="मोबाइल नंबर"
+                      label={t("mobileNumber")}
                       required
-                      placeholder="10 अंकी मोबाइल नंबर"
+                      placeholder={t("mobilePlaceholder")}
                     />
                     <FormField
                       id="email"
-                      label="ईमेल पत्ता"
-                      placeholder="your.email@example.com"
+                      label={t("emailAddress")}
+                      placeholder={t("emailPlaceholder")}
                     />
                     <FormField
                       id="aadhar"
-                      label="आधार नंबर"
-                      placeholder="12 अंकी आधार नंबर"
+                      label={t("aadharNumber")}
+                      placeholder={t("aadharPlaceholder")}
                     />
                   </div>
                 </FormSection>
 
                 {/* Step 2: Address */}
-                <FormSection number="2" title="पत्ता माहिती">
+                <FormSection number="2" title={t("addressInfo")}>
                   <FormField
                     id="address"
-                    label="पूर्ण पत्ता"
+                    label={t("fullAddress")}
                     required
                     textarea
-                    placeholder="घर क्रमांक, गल्ली, परिसर"
+                    placeholder={t("addressPlaceholder")}
                   />
                   <div className="grid md:grid-cols-2 gap-6">
-                    <FormField id="village" label="गाव" placeholder="नांदगाव" />
+                    <FormField id="village" label={t("village")} placeholder={t("villagePlaceholder")} />
                     <FormField
                       id="pincode"
-                      label="पिन कोड"
-                      placeholder="444601"
+                      label={t("pincode")}
+                      placeholder={t("pincodePlaceholder")}
                     />
                   </div>
                 </FormSection>
 
                 {/* Step 3: Complaint Details */}
-                <FormSection number="3" title="तक्रार तपशील">
+                <FormSection number="3" title={t("complaintDetails")}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <SelectField
                       id="category"
-                      label="तक्रार प्रकार"
+                      label={t("complaintType")}
                       required
-                      options={[
-                        "पाणी पुरवठा",
-                        "रस्ते दुरुस्ती",
-                        "वीज पुरवठा",
-                        "स्वच्छता",
-                        "गटार व्यवस्था",
-                        "रस्त्यावरील दिवे",
-                        "कचरा व्यवस्थापन",
-                        "प्रमाणपत्र",
-                        "भ्रष्टाचार",
-                        "इतर",
-                      ]}
+                      options={categories}
+                      selectPlaceholder={t("selectPlaceholder")}
                     />
                     <SelectField
                       id="priority"
-                      label="प्राधान्यता"
+                      label={t("priority")}
                       required
-                      options={["उच्च", "मध्यम", "कमी"]}
+                      options={priorities}
+                      selectPlaceholder={t("selectPlaceholder")}
                     />
                   </div>
 
                   <FormField
                     id="subject"
-                    label="तक्रार विषय"
+                    label={t("complaintSubject")}
                     required
-                    placeholder="संक्षिप्त विषय"
+                    placeholder={t("subjectPlaceholder")}
                   />
                   <FormField
                     id="description"
-                    label="तक्रार तपशील"
+                    label={t("complaintDescription")}
                     required
                     textarea
-                    placeholder="समस्येचे तपशीलवार वर्णन द्या."
+                    placeholder={t("descriptionPlaceholder")}
                   />
                 </FormSection>
 
                 {/* Step 4: Upload */}
-                <FormSection number="4" title="फोटो अपलोड करा (पर्यायी)">
+                <FormSection number="4" title={t("uploadPhotos")}>
                   <div className="border-2 border-dashed rounded-xl border-gray-300 p-8 text-center hover:border-green-400 transition-colors">
                     <Upload className="h-12 w-12 mx-auto mb-3 text-gray-500" />
                     <Label
                       htmlFor="photos"
                       className="cursor-pointer text-green-700 font-semibold"
                     >
-                      फाइल निवडा किंवा येथे ड्रॅग करा
+                      {t("selectFiles")}
                     </Label>
                     <Input
                       id="photos"
@@ -258,7 +268,7 @@ export default function GrievancePage() {
                       className="hidden"
                     />
                     <p className="text-xs text-gray-500 mt-2">
-                      JPG, PNG, JPEG (कमाल 5MB प्रति फाइल, 5 फाइल्स)
+                      {t("fileInfo")}
                     </p>
                   </div>
 
@@ -281,10 +291,10 @@ export default function GrievancePage() {
                   className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6 font-semibold"
                 >
                   {isSubmitting ? (
-                    <>⏳ प्रक्रिया सुरू आहे...</>
+                    <>⏳ {t("submitting")}</>
                   ) : (
                     <>
-                      <CheckCircle2 className="h-5 w-5 mr-2" /> तक्रार सबमिट करा
+                      <CheckCircle2 className="h-5 w-5 mr-2" /> {t("submitButton")}
                     </>
                   )}
                 </Button>
@@ -355,11 +365,13 @@ const SelectField = ({
   label,
   required,
   options,
+  selectPlaceholder,
 }: {
   id: string;
   label: string;
   required?: boolean;
   options: string[];
+  selectPlaceholder?: string;
 }) => (
   <div className="space-y-2">
     <Label htmlFor={id}>
@@ -367,7 +379,7 @@ const SelectField = ({
     </Label>
     <Select>
       <SelectTrigger id={id}>
-        <SelectValue placeholder="निवडा" />
+        <SelectValue placeholder={selectPlaceholder || "Select"} />
       </SelectTrigger>
       <SelectContent>
         {options.map((opt, i) => (

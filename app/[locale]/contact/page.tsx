@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
 
 // Animation variants
 const fadeUp = {
@@ -32,22 +33,24 @@ const fadeUp = {
 };
 
 export default function ContactPage() {
+  const t = useTranslations("contact");
+
   const contactInfo = [
     {
-      title: "📍 कार्यालयाचा पत्ता",
-      details: "ग्रामपंचायत नांदगाव, तालुका कराड, जिल्हा सातारा, महाराष्ट्र",
+      title: `📍 ${t("officeAddress")}`,
+      details: t("addressDetails"),
     },
     {
-      title: "📞 संपर्क क्रमांक",
-      details: "02166 - 123456 / 789012",
+      title: `📞 ${t("contactNumber")}`,
+      details: t("phoneDetails"),
     },
     {
-      title: "✉️ ई-मेल",
-      details: "nandgaon.grampanchayat@gmail.com",
+      title: `✉️ ${t("email")}`,
+      details: t("emailDetails"),
     },
     {
-      title: "🕓 कार्यालय वेळ",
-      details: "सोमवार ते शुक्रवार: सकाळी १० ते सायंकाळी ६",
+      title: `🕓 ${t("officeHours")}`,
+      details: t("officeHoursDetails"),
     },
   ];
 
@@ -58,8 +61,8 @@ export default function ContactPage() {
 
       {/* Page Header */}
       <PageHeader
-        title="संपर्क साधा"
-        description="ग्रामपंचायत नांदगावशी संपर्क साधा — आम्ही आपल्या सेवेसाठी सदैव तत्पर आहोत."
+        title={t("title")}
+        description={t("description")}
       />
 
       <main className="flex-1 container mx-auto px-4 py-12 space-y-16">
@@ -103,30 +106,29 @@ export default function ContactPage() {
           <Card className="rounded-2xl shadow-lg border border-green-100 bg-white/80 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-2xl text-green-700 font-bold">
-                संदेश पाठवा
+                {t("sendMessage")}
               </CardTitle>
               <CardDescription className="text-gray-600">
-                खालील फॉर्म भरून आपला संदेश आम्हाला पाठवा. आम्ही लवकरच आपल्याशी
-                संपर्क साधू.
+                {t("sendMessageDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">पूर्ण नाव *</Label>
+                    <Label htmlFor="name">{t("fullName")} *</Label>
                     <Input
                       id="name"
-                      placeholder="आपले पूर्ण नाव टाका"
+                      placeholder={t("fullNamePlaceholder")}
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">ई-मेल *</Label>
+                    <Label htmlFor="email">{t("emailLabel")} *</Label>
                     <Input
                       id="email"
                       type="email"
-                      placeholder="आपला ई-मेल टाका"
+                      placeholder={t("emailPlaceholder")}
                       required
                     />
                   </div>
@@ -134,29 +136,29 @@ export default function ContactPage() {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="phone">मोबाईल क्रमांक *</Label>
+                    <Label htmlFor="phone">{t("mobileNumber")} *</Label>
                     <Input
                       id="phone"
                       type="tel"
-                      placeholder="+91 98765 43210"
+                      placeholder={t("mobilePlaceholder")}
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="subject">विषय *</Label>
+                    <Label htmlFor="subject">{t("subject")} *</Label>
                     <Input
                       id="subject"
-                      placeholder="आपल्या संदेशाचा विषय"
+                      placeholder={t("subjectPlaceholder")}
                       required
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">संदेश *</Label>
+                  <Label htmlFor="message">{t("message")} *</Label>
                   <Textarea
                     id="message"
-                    placeholder="आपला संदेश येथे लिहा..."
+                    placeholder={t("messagePlaceholder")}
                     rows={5}
                     required
                   />
@@ -171,7 +173,7 @@ export default function ContactPage() {
                     type="submit"
                     className="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-lg py-3 rounded-xl transition-all duration-300"
                   >
-                    संदेश पाठवा
+                    {t("sendButton")}
                   </Button>
                 </motion.div>
               </form>

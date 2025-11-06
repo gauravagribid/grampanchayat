@@ -1,10 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { Card } from "@/components/ui/card"
 import { Quote } from "lucide-react"
 
 export function Testimonials() {
+  const t = useTranslations()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -13,21 +15,21 @@ export function Testimonials() {
 
   const testimonials = [
     {
-      name: "रमेश पाटील",
-      role: "शेतकरी",
-      content: "ग्रामपंचायतीने शेतकऱ्यांसाठी केलेले काम खरोखरच कौतुकास्पद आहे. पाणी पुरवठा योजनेमुळे आमच्या शेतीला खूप फायदा झाला आहे.",
+      name: "Ramesh Patil",
+      role: t("testimonials.farmer"),
+      content: t("testimonials.testimonial1"),
       image: "/indian-farmer-portrait.png",
     },
     {
-      name: "सुनिता देशमुख",
-      role: "गृहिणी",
-      content: "स्वच्छता अभियान आणि कचरा व्यवस्थापनामुळे आमचे गाव खूप स्वच्छ झाले आहे. ग्रामपंचायतीचे आभार.",
+      name: "Sunita Deshmukh",
+      role: t("testimonials.housewife"),
+      content: t("testimonials.testimonial2"),
       image: "/indian-woman-portrait.png",
     },
     {
-      name: "संजय कुलकर्णी",
-      role: "व्यापारी",
-      content: "रस्ते बांधकाम आणि विद्युतीकरणामुळे व्यवसायाला चालना मिळाली आहे. ग्रामपंचायतीचे काम उत्तम आहे.",
+      name: "Sanjay Kulkarni",
+      role: t("testimonials.businessman"),
+      content: t("testimonials.testimonial3"),
       image: "/indian-businessman-portrait.png",
     },
   ]
@@ -36,8 +38,8 @@ export function Testimonials() {
     <section className="py-16 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in-up">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">नागरिकांचे अभिप्राय</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">ग्रामपंचायतीच्या कामाबद्दल नागरिकांचे विचार</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("testimonials.title")}</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">{t("testimonials.subtitle")}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (

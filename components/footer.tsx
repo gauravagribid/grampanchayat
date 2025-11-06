@@ -1,23 +1,28 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations, useLocale } from "next-intl";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export function Footer() {
+  const t = useTranslations();
+  const locale = useLocale();
   return (
     <footer className="bg-slate-900 text-slate-200 pt-12 pb-6">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Contact Info */}
           <div>
-            <h3 className="text-xl font-bold mb-4 text-white">संपर्क माहिती</h3>
+            <h3 className="text-xl font-bold mb-4 text-white">{t("footer.contactInfo")}</h3>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 flex-shrink-0 mt-1" />
                 <p className="text-sm">
-                  नांदगाव ग्रामपंचायत कार्यालय
+                  {t("footer.officeAddress")}
                   <br />
-                  तालुका: कराड, जिल्हा: सातारा
+                  {t("footer.taluka")}: {t("header.talukaValue")}, {t("footer.district")}: {t("header.districtValue")}
                   <br />
-                  महाराष्ट्र - ४१५५०१
+                  {t("footer.state")} - 415501
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -26,14 +31,14 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 flex-shrink-0" />
-                <p className="text-sm">nandgaon.gp@maharashtra.gov.in</p>
+                <p className="text-sm">{t("contact.emailDetails")}</p>
               </div>
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 flex-shrink-0 mt-1" />
                 <p className="text-sm">
-                  सोमवार - शुक्रवार
+                  {t("footer.officeHours")}
                   <br />
-                  सकाळी १० ते संध्याकाळी ५
+                  {t("footer.officeHoursTime")}
                 </p>
               </div>
             </div>
@@ -41,46 +46,46 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xl font-bold mb-4 text-white">त्वरित दुवे</h3>
+            <h3 className="text-xl font-bold mb-4 text-white">{t("footer.quickLinks")}</h3>
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/about"
+                  href={`/${locale}/about`}
                   className="text-sm hover:text-white transition-colors"
                 >
-                  आमच्याबद्दल
+                  {t("nav.about")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services"
+                  href={`/${locale}/services`}
                   className="text-sm hover:text-white transition-colors"
                 >
-                  सेवा
+                  {t("nav.services")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/schemes"
+                  href={`/${locale}/schemes`}
                   className="text-sm hover:text-white transition-colors"
                 >
-                  योजना
+                  {t("nav.schemes")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/transparency"
+                  href={`/${locale}/transparency`}
                   className="text-sm hover:text-white transition-colors"
                 >
-                  पारदर्शकता
+                  {t("nav.transparency")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href={`/${locale}/contact`}
                   className="text-sm hover:text-white transition-colors"
                 >
-                  संपर्क
+                  {t("nav.contact")}
                 </Link>
               </li>
             </ul>
@@ -89,17 +94,17 @@ export function Footer() {
           {/* Important Links */}
           <div>
             <h3 className="text-xl font-bold mb-4 text-white">
-              महत्त्वाचे दुवे
+              {t("footer.importantLinks")}
             </h3>
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://www.maharashtra.gov.in"
+                  href="https://www.haryana.gov.in"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm hover:text-white transition-colors"
                 >
-                  महाराष्ट्र शासन
+                  {t("footer.govtOfMaharashtra")}
                 </a>
               </li>
               <li>
@@ -109,7 +114,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-sm hover:text-white transition-colors"
                 >
-                  ग्रामीण विकास मंत्रालय
+                  {t("footer.ruralDevMinistry")}
                 </a>
               </li>
               <li>
@@ -119,7 +124,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-sm hover:text-white transition-colors"
                 >
-                  मनरेगा
+                  {t("footer.mnrega")}
                 </a>
               </li>
               <li>
@@ -129,7 +134,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-sm hover:text-white transition-colors"
                 >
-                  प्रधानमंत्री आवास योजना
+                  {t("footer.pmay")}
                 </a>
               </li>
             </ul>
@@ -138,21 +143,10 @@ export function Footer() {
 
         <div className="border-t border-slate-700 pt-6 text-center">
           <p className="text-sm mb-2">
-            © २०२५ नांदगाव ग्रामपंचायत. सर्व हक्क राखीव.
+            {t("footer.copyright")}
           </p>
           <p className="text-xs text-slate-400">
-            Powered by
-            <a
-            // href="https://www.mindstrix.com"
-            // target="_blank"
-            //rel="noopener noreferrer"
-            >
-              <img
-              //  src="/MindstriX-logo.png"
-              //  alt="MindstriX Technologies"
-              //  className="h-6 inline ml-2 cursor-pointer"
-              />
-            </a>
+            {t("common.poweredBy")}
           </p>
         </div>
       </div>

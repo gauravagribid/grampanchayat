@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -22,73 +23,66 @@ import {
 } from "@/components/ui/accordion";
 import { CheckCircle2 } from "lucide-react";
 
-const schemes = [
-  {
-    title: "Pradhan Mantri Awas Yojana (PMAY)",
-    category: "Housing",
-    description:
-      "Financial assistance for construction of pucca houses for rural poor.",
-    eligibility: [
-      "Annual household income below ₹3 lakh",
-      "Family should not own a pucca house",
-      "No family member should have availed central assistance under any housing scheme",
-    ],
-    benefits:
-      "Financial assistance of ₹1.20 lakh to ₹1.30 lakh for construction of house.",
-    howToApply:
-      "Apply online through PMAY portal or visit Panchayat office with required documents.",
-    status: "Active",
-  },
-  {
-    title: "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
-    category: "Employment",
-    description:
-      "Guaranteed 100 days of wage employment in a financial year to rural households.",
-    eligibility: [
-      "Adult members of rural households willing to do unskilled manual work",
-      "Must be registered with the Gram Panchayat",
-    ],
-    benefits:
-      "Minimum 100 days of guaranteed wage employment per household per year.",
-    howToApply:
-      "Register at the Gram Panchayat office with proof of residence and identity.",
-    status: "Active",
-  },
-  {
-    title: "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
-    category: "Health",
-    description:
-      "Health insurance scheme providing coverage up to ₹5 lakh per family per year.",
-    eligibility: [
-      "Families identified as per SECC 2011",
-      "Deprived and vulnerable families",
-    ],
-    benefits:
-      "Cashless health insurance coverage up to ₹5 lakh per family per year.",
-    howToApply:
-      "Check eligibility and get Ayushman Card from nearest Common Service Center.",
-    status: "Active",
-  },
-];
-
-const categories = [
-  "All",
-  "Housing",
-  "Employment",
-  "Welfare",
-  "Agriculture",
-  "Pension",
-  "Sanitation",
-  "Health",
-];
-
 export default function SchemesPage() {
+  const t = useTranslations("schemes")
+  
+  const schemes = [
+    {
+      title: t("pmayTitle"),
+      category: "Housing",
+      description: t("pmayDesc"),
+      eligibility: [
+        t("pmayEligibility1"),
+        t("pmayEligibility2"),
+        t("pmayEligibility3"),
+      ],
+      benefits: t("pmayBenefits"),
+      howToApply: t("pmayHowToApply"),
+      status: t("schemeActive"),
+    },
+    {
+      title: t("mgnregaTitle"),
+      category: "Employment",
+      description: t("mgnregaDesc"),
+      eligibility: [
+        t("mgnregaEligibility1"),
+        t("mgnregaEligibility2"),
+      ],
+      benefits: t("mgnregaBenefits"),
+      howToApply: t("mgnregaHowToApply"),
+      status: t("schemeActive"),
+    },
+    {
+      title: t("ayushmanTitle"),
+      category: "Health",
+      description: t("ayushmanDesc"),
+      eligibility: [
+        t("ayushmanEligibility1"),
+        t("ayushmanEligibility2"),
+      ],
+      benefits: t("ayushmanBenefits"),
+      howToApply: t("ayushmanHowToApply"),
+      status: t("schemeActive"),
+    },
+  ];
+
+  const categories = [
+    { key: "all", label: t("all") },
+    { key: "housing", label: t("housing") },
+    { key: "employment", label: t("employment") },
+    { key: "welfare", label: t("welfare") },
+    { key: "agriculture", label: t("agriculture") },
+    { key: "pension", label: t("pension") },
+    { key: "sanitation", label: t("sanitation") },
+    { key: "health", label: t("health") },
+  ]
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-green-50 via-white to-green-100">
       <Header />
       <PageHeader
-        title="सरकारी योजना"
-        description="शासकीय योजना आणि लाभांची माहिती येथे पहा"
+        title={t("title")}
+        description={t("description")}
       />
       <main className="flex-1 container mx-auto px-4 py-12">
         <motion.div
@@ -100,15 +94,15 @@ export default function SchemesPage() {
           {/* Category Buttons */}
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-bold mb-4 text-green-800">
-              उपलब्ध योजना
+              {t("availableSchemes")}
             </h2>
             <p className="text-muted-foreground mb-6">
-              विविध शासकीय योजना व त्यांच्या अर्ज प्रक्रियेची माहिती.
+              {t("schemeInfo")}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {categories.map((category) => (
                 <motion.div
-                  key={category}
+                  key={category.key}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -117,7 +111,7 @@ export default function SchemesPage() {
                     size="sm"
                     className="rounded-full border-green-600 text-green-700 hover:bg-green-600 hover:text-white"
                   >
-                    {category}
+                    {category.label}
                   </Button>
                 </motion.div>
               ))}
@@ -166,7 +160,7 @@ export default function SchemesPage() {
                     >
                       <AccordionItem value="eligibility">
                         <AccordionTrigger>
-                          पात्रता निकष (Eligibility)
+                          {t("eligibility")}
                         </AccordionTrigger>
                         <AccordionContent>
                           <ul className="list-disc list-inside space-y-1 text-gray-600">
@@ -177,14 +171,14 @@ export default function SchemesPage() {
                         </AccordionContent>
                       </AccordionItem>
                       <AccordionItem value="benefits">
-                        <AccordionTrigger>लाभ (Benefits)</AccordionTrigger>
+                        <AccordionTrigger>{t("benefits")}</AccordionTrigger>
                         <AccordionContent>
                           <p className="text-gray-600">{scheme.benefits}</p>
                         </AccordionContent>
                       </AccordionItem>
                       <AccordionItem value="apply">
                         <AccordionTrigger>
-                          अर्ज कसा करावा (How to Apply)
+                          {t("howToApply")}
                         </AccordionTrigger>
                         <AccordionContent>
                           <p className="text-gray-600 mb-3">
@@ -194,7 +188,7 @@ export default function SchemesPage() {
                             size="sm"
                             className="bg-green-600 hover:bg-green-700 text-white"
                           >
-                            Apply Now
+                            {t("applyNow")}
                           </Button>
                         </AccordionContent>
                       </AccordionItem>

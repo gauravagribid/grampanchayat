@@ -2,32 +2,36 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations, useLocale } from "next-intl";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-
-const navLinks = [
-  { href: "/", label: "मुख्यपृष्ठ" },
-  { href: "/about", label: "आमच्याबद्दल" },
-  { href: "/members", label: "सदस्य" },
-  { href: "/services", label: "सेवा" },
-  { href: "/grievance", label: "तक्रार" },
-  { href: "/notices", label: "सूचना" },
-  { href: "/schemes", label: "योजना" },
-  { href: "/transparency", label: "पारदर्शकता" },
-  { href: "/gallery", label: "गॅलरी" },
-  { href: "/contact", label: "संपर्क" },
-];
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Header() {
   const pathname = usePathname();
+  const t = useTranslations();
+  const locale = useLocale();
+  
+  const navLinks = [
+    { href: `/${locale}`, label: t("nav.home") },
+    { href: `/${locale}/about`, label: t("nav.about") },
+    { href: `/${locale}/members`, label: t("nav.members") },
+    { href: `/${locale}/services`, label: t("nav.services") },
+    { href: `/${locale}/grievance`, label: t("nav.grievance") },
+    { href: `/${locale}/notices`, label: t("nav.notices") },
+    { href: `/${locale}/schemes`, label: t("nav.schemes") },
+    { href: `/${locale}/transparency`, label: t("nav.transparency") },
+    { href: `/${locale}/gallery`, label: t("nav.gallery") },
+    { href: `/${locale}/contact`, label: t("nav.contact") },
+  ];
 
   return (
     <>
       {/* Top Info Bar */}
       <div className="fixed top-0 left-0 w-full z-50 bg-primary text-primary-foreground py-1 text-center text-sm">
         <div className="container mx-auto px-4">
-          महाराष्ट्र शासन | ग्रामीण विकास विभाग
+          {t("header.govtOfMaharashtra")}
         </div>
       </div>
 
@@ -39,7 +43,7 @@ export function Header() {
             <div className="flex-shrink-0">
               <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center shadow-md">
                 <span className="text-2xl md:text-3xl font-bold text-primary">
-                  नां
+                  GP
                 </span>
               </div>
             </div>
@@ -47,15 +51,16 @@ export function Header() {
             {/* Title */}
             <div className="flex-1 text-center">
               <h1 className="text-2xl md:text-4xl font-bold mb-1 text-balance">
-                नांदगाव ग्रामपंचायत
+                {t("header.gramPanchayat")}
               </h1>
               <p className="text-sm md:text-base opacity-90">
-                जिल्हा: सातारा | तालुका: कराड
+                {t("header.district")}: {t("header.districtValue")} | {t("header.taluka")}: {t("header.talukaValue")}
               </p>
             </div>
 
-            {/* Mobile Menu */}
-            <div className="md:hidden flex-shrink-0">
+            {/* Language Switcher & Mobile Menu */}
+            <div className="md:hidden flex-shrink-0 flex items-center gap-2">
+              <LanguageSwitcher />
               <Sheet>
                 <SheetTrigger asChild>
                   <Button
@@ -91,8 +96,10 @@ export function Header() {
               </Sheet>
             </div>
 
-            {/* Empty space for desktop symmetry */}
-            <div className="hidden md:block w-16 md:w-20" />
+            {/* Language Switcher for Desktop */}
+            <div className="hidden md:flex w-16 md:w-20 items-center justify-end">
+              <LanguageSwitcher />
+            </div>
           </div>
 
           {/* Desktop Navigation */}

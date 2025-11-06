@@ -5,82 +5,86 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Download, FileText, IndianRupee, Eye } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
-const budgetData = [
-  { year: "2024-25", allocated: "₹45,00,000", spent: "₹32,50,000", percentage: 72 },
-  { year: "2023-24", allocated: "₹42,00,000", spent: "₹40,80,000", percentage: 97 },
-  { year: "2022-23", allocated: "₹38,50,000", spent: "₹37,20,000", percentage: 97 },
-]
+export default async function TransparencyPage() {
+  const t = await getTranslations("transparency")
+  const tCommon = await getTranslations("common")
+  
+  const budgetData = [
+    { year: "2024-25", allocated: "₹45,00,000", spent: "₹32,50,000", percentage: 72 },
+    { year: "2023-24", allocated: "₹42,00,000", spent: "₹40,80,000", percentage: 97 },
+    { year: "2022-23", allocated: "₹38,50,000", spent: "₹37,20,000", percentage: 97 },
+  ]
 
-const expenditures = [
-  { category: "Infrastructure Development", amount: "₹15,20,000", percentage: 47 },
-  { category: "Water Supply & Sanitation", amount: "₹8,50,000", percentage: 26 },
-  { category: "Education & Health", amount: "₹4,80,000", percentage: 15 },
-  { category: "Administrative Expenses", amount: "₹2,50,000", percentage: 8 },
-  { category: "Others", amount: "₹1,50,000", percentage: 4 },
-]
+  const expenditures = [
+    { category: t("expenditureInfrastructure"), amount: "₹15,20,000", percentage: 47 },
+    { category: t("expenditureWater"), amount: "₹8,50,000", percentage: 26 },
+    { category: t("expenditureEducation"), amount: "₹4,80,000", percentage: 15 },
+    { category: t("expenditureAdmin"), amount: "₹2,50,000", percentage: 8 },
+    { category: t("expenditureOthers"), amount: "₹1,50,000", percentage: 4 },
+  ]
 
-const documents = [
-  { title: "Annual Budget 2024-25", date: "2024-04-01", size: "2.4 MB" },
-  { title: "Audit Report 2023-24", date: "2024-06-15", size: "1.8 MB" },
-  { title: "Quarterly Expenditure Report Q3", date: "2024-12-31", size: "856 KB" },
-  { title: "Asset Register 2024", date: "2024-03-31", size: "1.2 MB" },
-  { title: "Income & Expenditure Statement", date: "2024-12-31", size: "645 KB" },
-]
+  const documents = [
+    { title: t("docAnnualBudget"), date: "2024-04-01", size: "2.4 MB" },
+    { title: t("docAuditReport"), date: "2024-06-15", size: "1.8 MB" },
+    { title: t("docQuarterlyReport"), date: "2024-12-31", size: "856 KB" },
+    { title: t("docAssetRegister"), date: "2024-03-31", size: "1.2 MB" },
+    { title: t("docIncomeExpenditure"), date: "2024-12-31", size: "645 KB" },
+  ]
 
-const rtiInfo = [
-  { title: "RTI Act Information", description: "Complete information about Right to Information Act" },
-  { title: "Public Information Officers", description: "List of PIOs and their contact details" },
-  { title: "RTI Application Form", description: "Download RTI application form" },
-  { title: "RTI Fee Structure", description: "Information about fees for RTI applications" },
-]
+  const rtiInfo = [
+    { title: t("rtiActInfo"), description: t("rtiActDesc") },
+    { title: t("publicInfoOfficers"), description: t("pioDesc") },
+    { title: t("rtiApplicationForm"), description: t("rtiFormDesc") },
+    { title: t("rtiFeeStructure"), description: t("rtiFeeDesc") },
+  ]
 
-export default function TransparencyPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <PageHeader
-        title="Transparency Portal"
-        description="Access financial information, budgets, and public documents"
+        title={t("title")}
+        description={t("description")}
       />
       <main className="flex-1 container mx-auto px-4 py-12">
         <div className="max-w-6xl mx-auto">
           <Tabs defaultValue="budget" className="space-y-6">
             <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="budget">Budget</TabsTrigger>
-              <TabsTrigger value="expenditure">Expenditure</TabsTrigger>
-              <TabsTrigger value="documents">Documents</TabsTrigger>
-              <TabsTrigger value="rti">RTI</TabsTrigger>
+              <TabsTrigger value="budget">{t("budget")}</TabsTrigger>
+              <TabsTrigger value="expenditure">{t("expenditure")}</TabsTrigger>
+              <TabsTrigger value="documents">{t("documents")}</TabsTrigger>
+              <TabsTrigger value="rti">{t("rti")}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="budget" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Annual Budget Overview</CardTitle>
-                  <CardDescription>Budget allocation and utilization for recent financial years</CardDescription>
+                  <CardTitle>{t("annualBudgetOverview")}</CardTitle>
+                  <CardDescription>{t("budgetDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {budgetData.map((budget, index) => (
                       <div key={index} className="border rounded-lg p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <h3 className="font-semibold text-lg">Financial Year {budget.year}</h3>
+                          <h3 className="font-semibold text-lg">{t("financialYear")} {budget.year}</h3>
                           <Button variant="outline" size="sm">
                             <Download className="h-4 w-4 mr-2" />
-                            Download
+                            {tCommon("download")}
                           </Button>
                         </div>
                         <div className="grid md:grid-cols-3 gap-4 mb-3">
                           <div>
-                            <p className="text-sm text-muted-foreground">Allocated Budget</p>
+                            <p className="text-sm text-muted-foreground">{t("allocatedBudget")}</p>
                             <p className="text-xl font-bold text-primary">{budget.allocated}</p>
                           </div>
                           <div>
-                            <p className="text-sm text-muted-foreground">Amount Spent</p>
+                            <p className="text-sm text-muted-foreground">{t("amountSpent")}</p>
                             <p className="text-xl font-bold text-accent">{budget.spent}</p>
                           </div>
                           <div>
-                            <p className="text-sm text-muted-foreground">Utilization</p>
+                            <p className="text-sm text-muted-foreground">{t("utilization")}</p>
                             <p className="text-xl font-bold">{budget.percentage}%</p>
                           </div>
                         </div>
@@ -100,8 +104,8 @@ export default function TransparencyPage() {
             <TabsContent value="expenditure" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Expenditure Breakdown</CardTitle>
-                  <CardDescription>Category-wise expenditure for current financial year 2024-25</CardDescription>
+                  <CardTitle>{t("expenditureBreakdown")}</CardTitle>
+                  <CardDescription>{t("expenditureDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -133,8 +137,8 @@ export default function TransparencyPage() {
             <TabsContent value="documents" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Public Documents</CardTitle>
-                  <CardDescription>Access financial reports, audit documents, and official records</CardDescription>
+                  <CardTitle>{t("publicDocuments")}</CardTitle>
+                  <CardDescription>{t("documentsDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -177,36 +181,67 @@ export default function TransparencyPage() {
             <TabsContent value="rti" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Right to Information (RTI)</CardTitle>
-                  <CardDescription>Information and resources related to RTI Act</CardDescription>
+                  <CardTitle>{t("rtiTitle")}</CardTitle>
+                  <CardDescription>{t("rtiDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-2 gap-4 mb-6">
-                    {rtiInfo.map((item, index) => (
-                      <Card key={index}>
-                        <CardHeader>
-                          <CardTitle className="text-base">{item.title}</CardTitle>
-                          <CardDescription>{item.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <Button variant="outline" size="sm" className="w-full bg-transparent">
-                            View Details
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    ))}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-base">{t("rtiActInfo")}</CardTitle>
+                        <CardDescription>{t("rtiActDesc")}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <Button variant="outline" size="sm" className="w-full bg-transparent">
+                          {t("viewDetails")}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-base">{t("publicInfoOfficers")}</CardTitle>
+                        <CardDescription>{t("pioDesc")}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <Button variant="outline" size="sm" className="w-full bg-transparent">
+                          {t("viewDetails")}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-base">{t("rtiApplicationForm")}</CardTitle>
+                        <CardDescription>{t("rtiFormDesc")}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <Button variant="outline" size="sm" className="w-full bg-transparent">
+                          {t("viewDetails")}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-base">{t("rtiFeeStructure")}</CardTitle>
+                        <CardDescription>{t("rtiFeeDesc")}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <Button variant="outline" size="sm" className="w-full bg-transparent">
+                          {t("viewDetails")}
+                        </Button>
+                      </CardContent>
+                    </Card>
                   </div>
                   <Card className="bg-muted/50">
                     <CardHeader>
-                      <CardTitle className="text-base">How to File RTI Application</CardTitle>
+                      <CardTitle className="text-base">{t("howToFileRTI")}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                        <li>Download the RTI application form from above</li>
-                        <li>Fill in all required details clearly</li>
-                        <li>Attach the application fee (₹10 for general category)</li>
-                        <li>Submit at the Gram Panchayat office or send by post</li>
-                        <li>Response will be provided within 30 days as per RTI Act</li>
+                        <li>{t("rtiStep1")}</li>
+                        <li>{t("rtiStep2")}</li>
+                        <li>{t("rtiStep3")}</li>
+                        <li>{t("rtiStep4")}</li>
+                        <li>{t("rtiStep5")}</li>
                       </ol>
                     </CardContent>
                   </Card>

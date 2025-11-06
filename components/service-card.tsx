@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import type { LucideIcon } from "lucide-react"
@@ -13,6 +16,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ title, description, icon: Icon, link, pdfLink }: ServiceCardProps) {
+  const t = useTranslations();
   return (
     <Card className="hover:shadow-lg transition-shadow h-full flex flex-col">
       <CardHeader>
@@ -28,20 +32,20 @@ export function ServiceCard({ title, description, icon: Icon, link, pdfLink }: S
         {link ? (
           <div className="space-y-2">
             <Button asChild className="w-full bg-green-600 hover:bg-green-700 font-bold">
-              <Link href={link}>ऑनलाइन अर्ज करा</Link>
+              <Link href={link}>{t("common.apply")}</Link>
             </Button>
             {pdfLink && (
               <Button asChild variant="outline" className="w-full bg-transparent">
                 <Link href={pdfLink}>
                   <Download className="h-4 w-4 mr-2" />
-                  PDF डाउनलोड करा
+                  {t("common.download")} PDF
                 </Link>
               </Button>
             )}
           </div>
         ) : (
           <Button className="w-full" variant="secondary">
-            लवकरच उपलब्ध
+            {t("common.learnMore")}
           </Button>
         )}
       </CardContent>

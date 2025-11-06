@@ -1,11 +1,13 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { Card } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import Image from "next/image"
 
 export function DevelopmentProjects() {
+  const t = useTranslations()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -15,37 +17,37 @@ export function DevelopmentProjects() {
   const projects = [
     {
       image: "/rural-road-construction-work.jpg",
-      title: "रस्ते बांधकाम",
-      description: "5 किमी नवीन रस्ते बांधकाम",
+      title: t("developmentProjects.roadConstruction"),
+      description: t("developmentProjects.roadConstructionDesc"),
       progress: 75,
-      status: "प्रगतीपथावर",
+      status: t("developmentProjects.inProgress"),
       budget: "₹50 लाख",
       color: "from-blue-500 to-blue-600",
     },
     {
       image: "/water-pipeline-installation-in-village.jpg",
-      title: "पाणी पुरवठा",
-      description: "पाईपलाईन विस्तार प्रकल्प",
+      title: t("developmentProjects.waterSupply"),
+      description: t("developmentProjects.waterSupplyDesc"),
       progress: 60,
-      status: "प्रगतीपथावर",
+      status: t("developmentProjects.inProgress"),
       budget: "₹35 लाख",
       color: "from-cyan-500 to-cyan-600",
     },
     {
       image: "/street-light-installation-in-village.jpg",
-      title: "विद्युतीकरण",
-      description: "सोलर स्ट्रीट लाईट्स",
+      title: t("developmentProjects.electrification"),
+      description: t("developmentProjects.electrificationDesc"),
       progress: 90,
-      status: "जवळजवळ पूर्ण",
+      status: t("developmentProjects.almostComplete"),
       budget: "₹25 लाख",
       color: "from-yellow-500 to-yellow-600",
     },
     {
       image: "/village-meeting-hall-with-people.jpg",
-      title: "सामुदायिक केंद्र",
-      description: "नवीन सभागृह बांधकाम",
+      title: t("developmentProjects.communityCenter"),
+      description: t("developmentProjects.communityCenterDesc"),
       progress: 45,
-      status: "प्रगतीपथावर",
+      status: t("developmentProjects.inProgress"),
       budget: "₹75 लाख",
       color: "from-green-500 to-green-600",
     },
@@ -55,8 +57,8 @@ export function DevelopmentProjects() {
     <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in-up">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">चालू विकास प्रकल्प</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">गावाच्या विकासासाठी सुरू असलेले महत्त्वाचे प्रकल्प</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("developmentProjects.title")}</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">{t("developmentProjects.subtitle")}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
@@ -88,13 +90,13 @@ export function DevelopmentProjects() {
               <div className="p-6 bg-white">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-600">प्रगती स्थिती</span>
+                    <span className="text-sm font-medium text-gray-600">{t("developmentProjects.progressStatus")}</span>
                     <span className="text-sm font-bold text-gray-900">{project.progress}%</span>
                   </div>
                   <Progress value={project.progress} className="h-3" />
                   <div className="flex justify-between items-center">
                     <span className="text-xs text-gray-500">{project.status}</span>
-                    <span className="text-xs font-semibold text-blue-600">तपशील पहा →</span>
+                    <span className="text-xs font-semibold text-blue-600">{t("common.viewDetails")} →</span>
                   </div>
                 </div>
               </div>

@@ -1,12 +1,15 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslations, useLocale } from "next-intl"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 export function LatestUpdates() {
+  const t = useTranslations()
+  const locale = useLocale()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -15,22 +18,22 @@ export function LatestUpdates() {
 
   const updates = [
     {
-      title: "नवीन पाणी पुरवठा योजना मंजूर",
-      date: "15 जानेवारी 2025",
-      category: "विकास",
-      description: "गावातील सर्व भागांसाठी 24 तास पाणी पुरवठा योजना मंजूर झाली आहे.",
+      title: t("latestUpdates.update1Title"),
+      date: t("latestUpdates.update1Date"),
+      category: t("latestUpdates.development"),
+      description: t("latestUpdates.update1Desc"),
     },
     {
-      title: "स्वच्छता अभियान यशस्वी",
-      date: "10 जानेवारी 2025",
-      category: "स्वच्छता",
-      description: "गावातील स्वच्छता अभियानात 500+ नागरिकांनी सहभाग घेतला.",
+      title: t("latestUpdates.update2Title"),
+      date: t("latestUpdates.update2Date"),
+      category: t("latestUpdates.sanitation"),
+      description: t("latestUpdates.update2Desc"),
     },
     {
-      title: "नवीन शाळा इमारत उद्घाटन",
-      date: "5 जानेवारी 2025",
-      category: "शिक्षण",
-      description: "प्राथमिक शाळेची नवीन इमारत मुख्यमंत्र्यांच्या हस्ते उद्घाटन झाले.",
+      title: t("latestUpdates.update3Title"),
+      date: t("latestUpdates.update3Date"),
+      category: t("latestUpdates.education"),
+      description: t("latestUpdates.update3Desc"),
     },
   ]
 
@@ -38,8 +41,8 @@ export function LatestUpdates() {
     <section className="py-16 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in-up">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ताज्या घडामोडी</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">ग्रामपंचायतीच्या नवीनतम बातम्या आणि अपडेट्स</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("latestUpdates.title")}</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">{t("latestUpdates.subtitle")}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {updates.map((update, index) => (
@@ -60,10 +63,10 @@ export function LatestUpdates() {
               </div>
               <p className="text-gray-600 mb-4">{update.description}</p>
               <Link
-                href="/notices"
+                href={`/${locale}/notices`}
                 className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium group-hover:translate-x-2 transition-transform"
               >
-                अधिक वाचा
+                {t("common.readMore")}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </Card>
